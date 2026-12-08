@@ -77,6 +77,7 @@
 
 -export([webadmin_menu_main/2, webadmin_page_main/2, webadmin_menu_host/3,
          webadmin_page_host/3, webadmin_menu_node/3, webadmin_page_node/3,
+         webadmin_user_parse_query/5,
          webadmin_menu_hostnode/4, webadmin_page_hostnode/4, webadmin_menu_hostuser/4,
          webadmin_page_hostuser/4]).
 
@@ -117,6 +118,7 @@ start(_Host, _Opts) ->
       {hook, webadmin_page_host, webadmin_page_host, 50},
       {hook, webadmin_menu_node, webadmin_menu_node, 50, global},
       {hook, webadmin_page_node, webadmin_page_node, 50, global},
+      {hook, webadmin_user_parse_query, webadmin_user_parse_query, 50},
       {hook, webadmin_menu_hostnode, webadmin_menu_hostnode, 50},
       {hook, webadmin_page_hostnode, webadmin_page_hostnode, 50},
       {hook, webadmin_menu_hostuser, webadmin_menu_hostuser, 50},
@@ -637,6 +639,17 @@ webadmin_page_node(_, Node, #request{path = [<<"example">>]}) ->
     Title = [?XC(<<"h1">>, <<"Example Node Page: ", NodeBin/binary>>)],
     {stop, Title};
 webadmin_page_node(Acc, _, _) ->
+    Acc.
+
+%%--------------------
+%% WebAdmin User Parse Query
+
+webadmin_user_parse_query(_, <<"changeloglevelwarning">>,
+			  _User, _Server, _Query) ->
+    ejabberd_logger:set(warning),
+    {stop, ok};
+webadmin_user_parse_query(Acc, _Action, _User, _Server,
+			  _Query) ->
     Acc.
 
 %%--------------------
