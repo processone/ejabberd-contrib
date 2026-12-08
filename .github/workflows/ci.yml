@@ -28,12 +28,12 @@ jobs:
     steps:
 
     - name: Checkout ejabberd
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
       with:
         repository: processone/ejabberd
 
     - name: Checkout ejabberd-contrib
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
       with:
         path: .ejabberd-modules/sources/ejabberd-contrib
 
@@ -60,7 +60,7 @@ jobs:
       run: sed -i 's|, syntax_tools||g' src/ejabberd.app.src.script
 
     - name: Cache rebar
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: |
           ~/.cache/rebar3/
